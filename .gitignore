@@ -1,0 +1,4 @@
+ft_traceroute
+obj/
+*.o
+*.d
