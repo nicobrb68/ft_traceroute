@@ -15,6 +15,8 @@
 # define DEFAULT_PACKETLEN 60	// IP header (20) + UDP header (8) + 32 data bytes
 # define MIN_PACKETLEN 28		// IP header + UDP header, no data
 # define MAX_PACKETLEN 65000	// biggest packetlen the reference accepts
+# define FIRST_PORT 33434		// first destination port, nobody listens there
+# define HEADERS_SIZE 28		// IP header (20) + UDP header (8)
 
 /*
 ** One option of the command line.
@@ -45,5 +47,6 @@ void	print_help(char *prog);
 void	parse_args(int argc, char **argv, t_trace *trace);
 int		resolve_host(t_trace *trace);
 void	create_socket(t_trace *trace);
+void	send_probe(t_trace *trace, int ttl, int port);
 
 #endif
