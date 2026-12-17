@@ -7,6 +7,8 @@
 # include <netdb.h>			// getaddrinfo, freeaddrinfo, gai_strerror
 # include <arpa/inet.h>		// inet_ntop
 # include <netinet/in.h>	// struct sockaddr_in
+# include <unistd.h>
+# include <errno.h>
 
 # define EXIT_USAGE 2			// exit code of every command line error
 # define DEFAULT_MAX_HOPS 30
@@ -34,10 +36,14 @@ typedef struct s_trace
 	char				ip[INET_ADDRSTRLEN];	// the same address as text, "8.8.8.8", for display
 	int					max_hops;
 	int					packetlen;				// full packet size: IP + UDP headers + data
+	int					send_fd;
+	int					recv_fd;
+
 }	t_trace;
 
 void	print_help(char *prog);
 void	parse_args(int argc, char **argv, t_trace *trace);
 int		resolve_host(t_trace *trace);
+void	create_socket(t_trace *trace);
 
 #endif
