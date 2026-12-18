@@ -9,6 +9,10 @@
 # include <netinet/in.h>	// struct sockaddr_in
 # include <unistd.h>
 # include <errno.h>
+# include <netinet/ip.h>		// struct iphdr
+# include <netinet/ip_icmp.h>	// struct icmphdr
+# include <netinet/udp.h>		// struct udphdr
+# include <sys/time.h>			// struct timeval
 
 # define EXIT_USAGE 2			// exit code of every command line error
 # define DEFAULT_MAX_HOPS 30
@@ -48,5 +52,6 @@ void	parse_args(int argc, char **argv, t_trace *trace);
 int		resolve_host(t_trace *trace);
 void	create_socket(t_trace *trace);
 void	send_probe(t_trace *trace, int ttl, int port);
+int		recv_reply(t_trace *trace, int port, struct sockaddr_in *from);
 
 #endif
