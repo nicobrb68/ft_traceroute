@@ -29,6 +29,8 @@ static int	do_probe(t_trace *trace, int ttl, int port, struct in_addr *last)
 
 	gettimeofday(&start, NULL);
 	send_probe(trace, ttl, port);
+	if ((port - FIRST_PORT) % PROBES_PER_HOP == 0)	// first probe of the hop
+		printf("%2d ", ttl);
 	type = recv_reply(trace, port, &from, &code);
 	gettimeofday(&end, NULL);
 	if (type == -1)
@@ -59,7 +61,6 @@ void	trace_route(t_trace *trace)
 	for (int ttl = 1; ttl <= trace->max_hops && !arrived; ttl++)
 	{
 		last.s_addr = 0;	// nothing printed yet on this line
-		printf("%2d ", ttl);
 		for (int i = 0; i < PROBES_PER_HOP; i++)
 		{
 			if (do_probe(trace, ttl, port, &last) == ICMP_DEST_UNREACH)

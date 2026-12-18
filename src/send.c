@@ -16,5 +16,8 @@ void	send_probe(t_trace *trace, int ttl, int port)
 	trace->addr.sin_port = htons(port);
 	/* 3. send only the data: the kernel adds the IP and UDP headers */
 	if (sendto(trace->send_fd, data, trace->packetlen - HEADERS_SIZE, 0, (struct sockaddr *)&trace->addr, sizeof(trace->addr)) == -1)
+	{
 		perror("sendto");
+		exit(1);
+	}
 }
