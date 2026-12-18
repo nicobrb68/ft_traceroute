@@ -6,7 +6,7 @@ CFLAGS	= -Wall -Wextra -Werror -MMD -MP
 SRC_DIR	= src
 OBJ_DIR	= obj
 
-SRCS	= main.c parse.c help.c resolve.c socket.c send.c recv.c
+SRCS	= main.c parse.c help.c resolve.c socket.c send.c recv.c trace.c
 OBJS	= $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 DEPS	= $(OBJS:.o=.d)
 

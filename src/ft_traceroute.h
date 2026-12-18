@@ -20,6 +20,7 @@
 # define MIN_PACKETLEN 28		// IP header + UDP header, no data
 # define MAX_PACKETLEN 65000	// biggest packetlen the reference accepts
 # define FIRST_PORT 33434		// first destination port, nobody listens there
+# define PROBES_PER_HOP 3
 # define HEADERS_SIZE 28		// IP header (20) + UDP header (8)
 
 /*
@@ -53,5 +54,6 @@ int		resolve_host(t_trace *trace);
 void	create_socket(t_trace *trace);
 void	send_probe(t_trace *trace, int ttl, int port);
 int		recv_reply(t_trace *trace, int port, struct sockaddr_in *from);
+void	trace_route(t_trace *trace);
 
 #endif
