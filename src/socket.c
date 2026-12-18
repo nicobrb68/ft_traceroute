@@ -19,7 +19,7 @@ void	create_socket(t_trace *trace)
 		exit(2);
 	}
 
-	timeout.tv_sec = 5;
+	timeout.tv_sec = 1;
 	timeout.tv_usec = 0;
 	if (setsockopt(trace->recv_fd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout)) == -1)
 	{
