@@ -1,5 +1,18 @@
 #include "ft_traceroute.h"
 
+/* Why the destination is unreachable: " !H", " !N"... One letter per ICMP code, from 0 to 15 */
+static void	print_unreach(int code)
+{
+	const char	*letters = "NHP-FSNHNXXNHXVC";
+
+	if (code == ICMP_PORT_UNREACH)	// code 3: we arrived, nothing to add
+		return ;
+	if (code < 16)
+		printf(" !%c", letters[code]);
+	else
+		printf(" !%d", code);
+}
+
 /*
 ** Send one probe, wait for its answer and print it: " IP" if it is not the
 ** same as the last one printed on this line, then the time, or " *".
@@ -12,10 +25,11 @@ static int	do_probe(t_trace *trace, int ttl, int port, struct in_addr *last)
 	struct timeval		end;	// when the answer came
 	double				ms;
 	int					type;
+	int					code;
 
 	gettimeofday(&start, NULL);
 	send_probe(trace, ttl, port);
-	type = recv_reply(trace, port, &from);
+	type = recv_reply(trace, port, &from, &code);
 	gettimeofday(&end, NULL);
 	if (type == -1)
 		printf(" *");
@@ -26,6 +40,8 @@ static int	do_probe(t_trace *trace, int ttl, int port, struct in_addr *last)
 			printf(" %s", inet_ntoa(from.sin_addr));
 		*last = from.sin_addr;
 		printf("  %.3f ms", ms);
+		if (type == ICMP_DEST_UNREACH)	// only these messages have such a code
+			print_unreach(code);
 	}
 	fflush(stdout);	// show it now, not at the end of the line
 	return (type);

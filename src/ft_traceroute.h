@@ -53,7 +53,7 @@ void	parse_args(int argc, char **argv, t_trace *trace);
 int		resolve_host(t_trace *trace);
 void	create_socket(t_trace *trace);
 void	send_probe(t_trace *trace, int ttl, int port);
-int		recv_reply(t_trace *trace, int port, struct sockaddr_in *from);
+int		recv_reply(t_trace *trace, int port, struct sockaddr_in *from, int *code);
 void	trace_route(t_trace *trace);
 
 #endif

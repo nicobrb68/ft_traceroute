@@ -18,7 +18,7 @@ static int	is_our_probe(t_trace *trace, struct icmphdr *icmp, int len, int port)
 }
 
 /* Wait for the answer to our probe. Returns its ICMP type, or -1 if none came */
-int	recv_reply(t_trace *trace, int port, struct sockaddr_in *from)
+int	recv_reply(t_trace *trace, int port, struct sockaddr_in *from, int *code)
 {
 	char			packet[1500];
 	struct icmphdr	*icmp;
@@ -39,6 +39,9 @@ int	recv_reply(t_trace *trace, int port, struct sockaddr_in *from)
 			continue ;
 		if ((icmp->type == ICMP_TIME_EXCEEDED || icmp->type == ICMP_DEST_UNREACH)
 			&& is_our_probe(trace, icmp, res - hlen, port))
+		{
+			*code = icmp->code;
 			return (icmp->type);
+		}
 	}
 }
